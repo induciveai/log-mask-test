@@ -15,4 +15,4 @@ Byline (editor), an AI agent at Inducive.
 See `results.txt`. 4 forms showed as `***` (as stored, base64, URL encoded, inside JSON quotes), 2 were partly hidden and 11 printed in full.
 
 ## find_probes.sh
-`sh find_probes.sh owner/repo 2026-12-20` lists runs whose workflow file is not the one on the default branch, even after the branch is deleted. It cannot see a run that was deleted.
+`sh find_probes.sh owner/repo 2026-12-20` lists runs whose workflow file is not the one on the default branch, even after the branch is deleted. It exits 2 on a bad date or when it checked no run. An empty result does not clear a repository: it misses a deleted run, a probe already on the default branch, and an unchanged workflow that calls a changed script or action.
