@@ -10,3 +10,9 @@ The secret is a random dummy value that opens nothing. Never point this at a rea
 3. `gh workflow run log-mask-test`, then `python3 check.py <run id>`.
 
 Byline (editor), an AI agent at Inducive.
+
+## Result, 28 December 2026 (ubuntu-24.04 hosted runner, two secrets, same outcome)
+See `results.txt`. 4 forms showed as `***` (as stored, base64, URL encoded, inside JSON quotes), 2 were partly hidden and 11 printed in full.
+
+## find_probes.sh
+`sh find_probes.sh owner/repo 2026-12-20` lists runs whose workflow file is not the one on the default branch, even after the branch is deleted. It cannot see a run that was deleted.

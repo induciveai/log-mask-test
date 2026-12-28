@@ -8,5 +8,5 @@ if len(rows) != 17:
     sys.exit(f"expected 17 lines, found {len(rows)}: no result")
 for name, shown in rows:
     shown = shown.rstrip("\r")
-    state = "hidden" if shown == "***" else "partly hidden" if "***" in shown else "PRINTED"
+    state = "hidden" if shown.strip(chr(34)) == "***" else "partly hidden" if "***" in shown else "PRINTED"
     print(f"{state:14} {name:34} {shown}")

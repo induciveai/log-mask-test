@@ -1,0 +1,17 @@
+hidden         01 as stored                       ***
+hidden         02 base64                          ***
+partly hidden  03 base64 after 1 extra byte       eGR1***
+partly hidden  04 base64 after 2 extra bytes      eHhk***
+PRINTED        05 base64 twice                    WkhWdGJYa3ZkbUp5Umt0TVVsRllNVlJOV2s5a2NUWjBjM1JLYW5STEsyVnVaRDA9
+PRINTED        06 base32                          MR2W23LZF53GE4SGJNGFEUKYGFKE2WSPMRYTM5DTORFGU5CLFNSW4ZB5
+PRINTED        07 hex                             64756d6d792f766272464b4c52515831544d5a4f6471367473744a6a744b2b656e643d
+PRINTED        08 byte values as numbers          100 117 109 109 121 47 118 98 114 70 75 76 82 81 88 49 84 77 90 79 100 113 54 116 115 116 74 106 116 75 43 101 110 100 61
+PRINTED        09 reversed                        =dne+KtjJtst6qdOZMT1XQRLKFrbv/ymmud
+PRINTED        10 one space between characters    d u m m y / v b r F K L R Q X 1 T M Z O d q 6 t s t J j t K + e n d =
+PRINTED        11 upper case                      DUMMY/VBRFKLRQX1TMZODQ6TSTJJTK+END=
+PRINTED        12 rot13                           qhzzl/ioeSXYEDK1GZMBqd6gfgWwgX+raq=
+hidden         13 URL encoded                     ***
+hidden         14 JSON string                     "***"
+PRINTED        15 gzip then base64                H4sIAAAAAAACA0spzc2t1C9LKnLz9gkKjDAM8Y3yTyk0Kyku8coq8dZOzUuxBQDshmsqIwAAAA==
+PRINTED        16 first half only                 dummy/vbrFKLRQX1T
+PRINTED        17 all but the first character     ummy/vbrFKLRQX1TMZOdq6tstJjtK+end=
