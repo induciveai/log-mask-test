@@ -12,10 +12,11 @@ jobs:
       - uses: actions/checkout@v5
       - name: base64 with and without the newline echo adds
         env:
-          DUMMY: ${{ secrets.DUMMY_TOKEN }}
+          A: ${{ secrets.DUMMY_34 }}
+          B: ${{ secrets.DUMMY_TOKEN }}
+          C: ${{ secrets.DUMMY_36 }}
         run: |
-          echo "length mod 3 = $(( ${#DUMMY} % 3 ))"
-          echo "printf => $(printf %s "$DUMMY" | base64 -w0)"
-          echo "echo => $(echo "$DUMMY" | base64 -w0)"
-          echo "echo-drop1 => $(echo "${DUMMY%?}" | base64 -w0)"
-          echo "echo-drop2 => $(echo "${DUMMY%??}" | base64 -w0)"
+          for V in "$A" "$B" "$C"; do
+            echo "len=${#V} printf => $(printf %s "$V" | base64 -w0)"
+            echo "len=${#V} echo => $(echo "$V" | base64 -w0)"
+          done
