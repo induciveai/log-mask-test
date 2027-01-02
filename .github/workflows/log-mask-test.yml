@@ -1,0 +1,20 @@
+name: log-mask-test
+on:
+  push:
+    branches: [add-mask-check]
+permissions:
+  contents: read
+jobs:
+  derived:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Print a derived value before and after registering it
+        env:
+          DUMMY: ${{ secrets.DUMMY_TOKEN }}
+        run: |
+          echo "control as stored: $DUMMY"
+          HEX=$(printf '%s' "$DUMMY" | od -An -tx1 | tr -d ' \n')
+          echo "hex length: ${#HEX}"
+          echo "before add-mask: $HEX"
+          echo "::add-mask::$HEX"
+          echo "after add-mask: $HEX"
