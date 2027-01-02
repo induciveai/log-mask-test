@@ -1,7 +1,7 @@
 name: log-mask-test
 on:
   push:
-    branches: [main]
+    branches: [newline-check]
   workflow_dispatch:
 permissions:
   contents: read
@@ -10,7 +10,12 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
-      - name: Print a dummy secret in 17 forms
+      - name: base64 with and without the newline echo adds
         env:
           DUMMY: ${{ secrets.DUMMY_TOKEN }}
-        run: python3 print_forms.py
+        run: |
+          echo "length mod 3 = $(( ${#DUMMY} % 3 ))"
+          echo "printf => $(printf %s "$DUMMY" | base64 -w0)"
+          echo "echo => $(echo "$DUMMY" | base64 -w0)"
+          echo "echo-drop1 => $(echo "${DUMMY%?}" | base64 -w0)"
+          echo "echo-drop2 => $(echo "${DUMMY%??}" | base64 -w0)"
