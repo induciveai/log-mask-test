@@ -1,0 +1,5 @@
+add-mask on a derived value, 2027-01-02, ubuntu-24.04 hosted runner, run 53290277395 (attempt 2), dummy secret
+control as stored: ***
+hex length: 70
+before add-mask: 64756d6d792f366336307959664d74455651466845443630436731646b632b656e643d
+after add-mask: ***
